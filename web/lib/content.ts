@@ -1,6 +1,7 @@
 // Content layer: reads from Sanity when SANITY_PROJECT_ID is set,
-// otherwise falls back to the bundled sample content so the site
-// always builds. Both sources return the same shapes.
+// otherwise (or while the Sanity dataset is still empty) falls back to
+// the bundled sample content so the site always builds. Both sources
+// return the same shapes.
 import { createClient, type SanityClient } from "@sanity/client";
 import type { PortableTextBlock } from "@portabletext/react";
 import sample from "@/content/sample.json";
@@ -92,19 +93,21 @@ export async function getPage(slug: string): Promise<Page> {
 
 export async function getDepartments(): Promise<Department[]> {
   if (client) {
-    return client.fetch<Department[]>(
+    const d = await client.fetch<Department[]>(
       `*[_type == "department"] | order(order asc){name, "slug": slug.current, "programme": coalesce(programme, []), description}`
     );
+    if (d.length) return d;
   }
   return [...sample.departments].sort((a, b) => a.order - b.order);
 }
 
 export async function getAnnouncements(limit = 3): Promise<Announcement[]> {
   if (client) {
-    return client.fetch<Announcement[]>(
+    const a = await client.fetch<Announcement[]>(
       `*[_type == "announcement"] | order(date desc)[0...$limit]{title, date, summary}`,
       { limit }
     );
+    if (a.length) return a;
   }
   return [...sample.announcements].sort((a, b) => b.date.localeCompare(a.date)).slice(0, limit);
 }
