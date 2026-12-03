@@ -1,0 +1,9 @@
+# Sri Eshwar College of Engineering (SECE)
+
+> Autonomous engineering college in Coimbatore, Tamil Nadu, India, established in 2008 and affiliated to Anna University. Offers B.E., B.Tech, M.E. and M.Tech programmes.
+
+## Key pages
+- [About](/about/): history, accreditation, research and campus life
+- [Departments](/departments/): undergraduate and postgraduate programmes
+- [Admissions](/admissions/): eligibility and steps to apply
+- [Contact](/contact/): address, phone and email

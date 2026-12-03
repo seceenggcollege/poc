@@ -1,0 +1,22 @@
+{
+  "name": "sece-studio",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "dev": "sanity dev",
+    "build": "sanity build",
+    "deploy": "sanity deploy",
+    "seed": "node seed/build-seed.mjs && sanity dataset import seed/seed.ndjson production --replace"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@sanity/vision": "^6.27.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^6.27.0",
+    "styled-components": "^6.7.0"
+  },
+  "private": true
+}

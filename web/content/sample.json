@@ -1,0 +1,107 @@
+{
+  "siteSettings": {
+    "title": "Sri Eshwar College of Engineering",
+    "shortTitle": "SECE",
+    "tagline": "Autonomous engineering college in Coimbatore, affiliated to Anna University.",
+    "address": "Kondampatti Post, Vadasithur (via), Coimbatore – 641 202, Tamil Nadu, India",
+    "phone": "+91 4259 200300",
+    "email": "sece@sece.ac.in",
+    "admissionsBanner": "Admissions 2027–28 are open for B.E. and B.Tech programmes."
+  },
+  "pages": [
+    {
+      "slug": "home",
+      "title": "Home",
+      "kicker": "Coimbatore · Since 2008",
+      "heading": "Engineers ready for industry from day one",
+      "intro": "SECE pairs the Anna University curriculum with industry-integrated learning, active research and a green campus at the foot of the Western Ghats.",
+      "body": [
+        "Students learn by building: labs, internships and industry projects run alongside the curriculum from the first year.",
+        "Our faculty supervise doctoral research and work with partner universities around the world."
+      ],
+      "highlights": [
+        { "value": "2008", "label": "Year established" },
+        { "value": "55%", "label": "Faculty with PhDs" },
+        { "value": "120+", "label": "Research scholars" },
+        { "value": "₹1 Cr+", "label": "Research incentives" }
+      ],
+      "seoDescription": "Sri Eshwar College of Engineering, Coimbatore: autonomous engineering college offering B.E., B.Tech, M.E. and M.Tech programmes."
+    },
+    {
+      "slug": "about",
+      "title": "About",
+      "kicker": "About SECE",
+      "heading": "A young college with a research-first mindset",
+      "intro": "Founded in 2008 in Kinathukadavu, Coimbatore, SECE has grown into one of Tamil Nadu's sought-after private engineering colleges.",
+      "body": [
+        "Sri Eshwar College of Engineering is a private, self-financing institution approved by AICTE and affiliated to Anna University, Chennai. The college is autonomous and accredited by NAAC.",
+        "Teaching is in English and built around experiential learning: every programme combines classroom theory with labs, projects and time in industry.",
+        "The Centre for Research and Development supports faculty and doctoral scholars, funds research incentives and promotes high standards of integrity in academic research.",
+        "Beyond academics, students take part in the NCC unit, clubs, sports, fine arts and community outreach, supported by hostels, transport, a library and a medical centre on campus."
+      ],
+      "highlights": [
+        { "value": "50+", "label": "Anna University research supervisors" },
+        { "value": "120+", "label": "Research scholars" },
+        { "value": "55%", "label": "Faculty with PhDs" }
+      ],
+      "seoDescription": "About Sri Eshwar College of Engineering: history, accreditation, research and campus life."
+    },
+    {
+      "slug": "departments",
+      "title": "Departments",
+      "kicker": "Departments",
+      "heading": "Programmes across engineering and technology",
+      "intro": "Undergraduate and postgraduate programmes taught by research-active faculty, with industry projects built into every year.",
+      "body": [],
+      "highlights": [],
+      "seoDescription": "Departments and programmes at Sri Eshwar College of Engineering."
+    },
+    {
+      "slug": "admissions",
+      "title": "Admissions",
+      "kicker": "Admissions 2027–28",
+      "heading": "How to apply",
+      "intro": "Admission to B.E. and B.Tech is on merit; M.E. and M.Tech admission is based on GATE or TANCET scores.",
+      "body": [
+        "The medium of instruction is English, so candidates should have studied in English medium or taken English as a subject in their qualifying examination.",
+        "For fee details, scholarships and hostel availability, contact the admissions office."
+      ],
+      "steps": [
+        { "title": "Check your eligibility", "text": "B.E./B.Tech: merit rank in the qualifying examination. M.E./M.Tech: a valid GATE or TANCET score." },
+        { "title": "Submit your application", "text": "Apply through counselling or directly to the college, with mark sheets and identity documents." },
+        { "title": "Document verification", "text": "Bring original certificates to the admissions office for verification." },
+        { "title": "Confirm your seat", "text": "Pay the first-year fee to confirm admission and receive your joining instructions." }
+      ],
+      "highlights": [],
+      "seoDescription": "Admission process, eligibility and steps to apply at Sri Eshwar College of Engineering."
+    },
+    {
+      "slug": "contact",
+      "title": "Contact",
+      "kicker": "Contact",
+      "heading": "Visit or write to us",
+      "intro": "The campus is on the Coimbatore–Pollachi corridor at Kinathukadavu. Office hours are Monday to Saturday, 9:00 am to 5:00 pm.",
+      "body": [],
+      "highlights": [],
+      "seoDescription": "Address, phone and email for Sri Eshwar College of Engineering, Coimbatore."
+    }
+  ],
+  "departments": [
+    { "name": "Computer Science and Engineering", "slug": "cse", "programme": ["UG", "PG"], "description": "Software, systems and theory, with specialisations in emerging computing.", "order": 1 },
+    { "name": "Computer Science and Engineering (Cybersecurity)", "slug": "cse-cybersecurity", "programme": ["UG"], "description": "Secure systems, networks and digital forensics.", "order": 2 },
+    { "name": "Artificial Intelligence and Data Science", "slug": "aids", "programme": ["UG"], "description": "Machine learning, data engineering and applied AI.", "order": 3 },
+    { "name": "Information Technology", "slug": "it", "programme": ["UG"], "description": "Web, cloud and enterprise information systems.", "order": 4 },
+    { "name": "Computer Science and Business Systems", "slug": "csbs", "programme": ["UG"], "description": "Computing combined with management and business skills.", "order": 5 },
+    { "name": "Computer and Communication Engineering", "slug": "cce", "programme": ["UG"], "description": "Where computing meets communication networks.", "order": 6 },
+    { "name": "Electronics and Communication Engineering", "slug": "ece", "programme": ["UG"], "description": "Circuits, signals, embedded and communication systems.", "order": 7 },
+    { "name": "Electronics Engineering (VLSI Design and Technology)", "slug": "vlsi", "programme": ["UG"], "description": "Chip design, verification and semiconductor technology.", "order": 8 },
+    { "name": "Electrical and Electronics Engineering", "slug": "eee", "programme": ["UG"], "description": "Power systems, drives and renewable energy.", "order": 9 },
+    { "name": "Mechanical Engineering", "slug": "mech", "programme": ["UG", "PG"], "description": "Design, manufacturing and thermal engineering.", "order": 10 },
+    { "name": "Science and Humanities", "slug": "sh", "programme": ["UG"], "description": "Mathematics, sciences and communication skills for every first-year student.", "order": 11 }
+  ],
+  "announcements": [
+    { "title": "Admissions 2027–28 open", "date": "2026-12-01", "summary": "Applications for B.E. and B.Tech programmes are now being accepted." },
+    { "title": "Research scholars' colloquium", "date": "2026-11-20", "summary": "Doctoral scholars present work in progress to faculty and industry reviewers." },
+    { "title": "Campus placement season", "date": "2026-11-05", "summary": "Recruiters begin campus drives for the final-year batch." }
+  ]
+}
