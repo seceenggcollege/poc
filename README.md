@@ -1,7 +1,8 @@
 # SECE website – Next.js + Sanity proof of concept
 
-A 5-page static website (Home, About, Departments, Admissions, Contact) built with
-Next.js 16, content managed in Sanity, ready to host on Vercel.
+A static website (Home, About, Departments, Admissions, Contact, plus any page editors add)
+built with Next.js 16, with every page, menu, image and footer item managed in Sanity,
+ready to host on Vercel.
 
 ```
 sece-poc/
@@ -36,7 +37,7 @@ npm run build        # static files in web/out
    cd studio
    npm install
    npx sanity login
-   npm run seed         # imports 20 documents: settings, 5 pages, 11 departments, 3 announcements
+   npm run seed         # imports settings, header, footer, homepage, 4 pages, 3 announcements
    npm run dev          # Studio at http://localhost:3333
    npm run deploy       # optional: hosts the Studio at https://sece-website.sanity.studio
    ```
@@ -63,27 +64,45 @@ dataset, add a read token as `SANITY_READ_TOKEN`.
 6. Add the Vercel site URL to Sanity's CORS origins only if you embed the Studio or
    fetch content from the browser (this POC fetches at build time, so it isn't needed).
 
-## Managing the homepage
+## What editors can change in Sanity
 
-The homepage is one Sanity document, **Homepage**, at the top of the Studio. It holds a
-list of sections that editors add, drag to reorder, hide or remove:
+Everything on the site comes from the Studio. Anything not yet created there falls back to
+`web/content/sample.json`, so the site always builds.
 
-| Section | What editors control |
+| In the Studio | Controls |
 |---|---|
-| Hero | Label, heading, intro, campus photo (with alt text), two buttons |
-| Key figures | Up to 6 figures, each a value and a label |
-| Departments | Heading, intro, first N in display order or hand-picked departments |
-| Announcements | Heading, how many of the newest announcements to show |
-| Text panel | Heading, rich text, one link |
-| Call to action | Heading, line of text, one button |
+| **Homepage** | The homepage, built from sections |
+| **Pages** | Every other page: page header (label, heading, intro, image) and sections. New pages get their own address and can be linked from the menus |
+| **Header** | Menu items in order, optional dropdown links under any item, and a highlighted button (e.g. Apply now) |
+| **Footer** | Footer logo, about text, up to 4 link columns, accreditation and partner logos, social links, copyright line and bottom links |
+| **Site settings** | College name, short name, header logo, address, phone, email, and the top banner text and link |
+| **Departments** | Name, short name, card image, description, programmes, display order |
+| **Faculty** | Unchanged from the live SECE content studio |
+| **Announcements** | Title, date, summary, thumbnail image, optional link |
 
-Every section has **Show / Hide**, so a section can come off the site without losing its
-content. Buttons link to a site page from a list, or to an outside https address. The
-SEO tab holds the homepage's search title and description.
+Sections available on any page, each with **Show / Hide**:
 
-To add a new kind of section: define it in `studio/schemaTypes/home/sections.ts`, add it
-to the `sections` list in `homePage.ts`, add its fields to `getHomePage()` in
-`web/lib/content.ts`, and add a component case in `web/components/HomeSections.tsx`.
+| Section | Content and images |
+|---|---|
+| Hero | Label, heading, intro, two buttons, large photo (illustration if empty) |
+| Key figures | Up to 6 figures, optional photo beside them |
+| Departments | All, the first N, or hand-picked; cards show each department's image |
+| Announcements | Newest N, with each announcement's thumbnail |
+| Text and image | Heading, formatted text, image on the left or right, link |
+| Steps | Numbered steps plus a side panel with image, text and button |
+| Contact details | Address, phone and email from Site settings, map link, side panel with image and text |
+| Call to action | Heading, text, button, optional darkened background photo |
+
+Links and buttons pick a page from the Studio or take an outside address, so editors never
+type internal URLs. Every image asks for alternative text.
+
+`npm run seed` (in `studio/`) loads the sample settings, header, footer, homepage, pages and
+announcements. It uses `--missing`, so documents already in the dataset (such as the
+departments and faculty) are never overwritten.
+
+To add a new kind of section: define it in `studio/schemaTypes/sections.ts` (it joins
+`pageSections` automatically), map its fields in `resolveSections()` in
+`web/lib/content.ts`, and add a component case in `web/components/Sections.tsx`.
 
 ## What's included
 

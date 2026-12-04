@@ -1,19 +1,21 @@
 import { defineConfig } from "sanity";
-import { structureTool } from "sanity/structure";
+import { structureTool, type StructureBuilder } from "sanity/structure";
 import { visionTool } from "@sanity/vision";
 import { HomeIcon } from "@sanity/icons/Home";
 import { CogIcon } from "@sanity/icons/Cog";
-import { schemaTypes } from "./schemaTypes";
+import { MenuIcon } from "@sanity/icons/Menu";
+import { InlineIcon } from "@sanity/icons/Inline";
+import { schemaTypes, SINGLETONS } from "./schemaTypes";
 
 const projectId = process.env.SANITY_STUDIO_PROJECT_ID || "nh24j5w4";
 const dataset = process.env.SANITY_STUDIO_DATASET || "production";
 
-// One-of-a-kind documents: opened directly, never created or deleted.
-const SINGLETONS = new Set(["homePage", "siteSettings"]);
+const singleton = (S: StructureBuilder, type: string, title: string, icon: React.ComponentType) =>
+  S.listItem().title(title).id(type).icon(icon).child(S.document().schemaType(type).documentId(type).title(title));
 
 export default defineConfig({
-  name: "sece",
-  title: "SECE website",
+  name: "default",
+  title: "SECE content studio",
   projectId,
   dataset,
   plugins: [
@@ -22,19 +24,15 @@ export default defineConfig({
         S.list()
           .title("Content")
           .items([
-            S.listItem()
-              .title("Homepage")
-              .id("homePage")
-              .icon(HomeIcon)
-              .child(S.document().schemaType("homePage").documentId("homePage").title("Homepage")),
-            S.listItem()
-              .title("Site settings")
-              .id("siteSettings")
-              .icon(CogIcon)
-              .child(S.document().schemaType("siteSettings").documentId("siteSettings")),
-            S.divider(),
+            singleton(S, "homePage", "Homepage", HomeIcon),
             S.documentTypeListItem("page").title("Pages"),
+            S.divider(),
+            singleton(S, "header", "Header", MenuIcon),
+            singleton(S, "footer", "Footer", InlineIcon),
+            singleton(S, "siteSettings", "Site settings", CogIcon),
+            S.divider(),
             S.documentTypeListItem("department").title("Departments"),
+            S.documentTypeListItem("faculty").title("Faculty"),
             S.documentTypeListItem("announcement").title("Announcements"),
           ]),
     }),
@@ -42,11 +40,11 @@ export default defineConfig({
   ],
   schema: {
     types: schemaTypes,
-    templates: (templates) => templates.filter((t) => !SINGLETONS.has(t.schemaType)),
+    templates: (templates) => templates.filter((t) => !SINGLETONS.includes(t.schemaType)),
   },
   document: {
     actions: (actions, { schemaType }) =>
-      SINGLETONS.has(schemaType)
+      SINGLETONS.includes(schemaType)
         ? actions.filter(({ action }) => action && ["publish", "discardChanges", "restore"].includes(action))
         : actions,
   },

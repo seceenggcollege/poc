@@ -1,73 +1,56 @@
-// Content layer: reads from Sanity when SANITY_PROJECT_ID is set,
-// otherwise (or while a document is still missing in Sanity) falls back
-// to the bundled sample content so the site always builds. Both sources
-// return the same shapes.
+// Content layer. Everything the site shows comes from Sanity when
+// SANITY_PROJECT_ID is set: settings, header, footer, homepage, pages,
+// departments and announcements. Anything not yet created in Sanity falls
+// back to the bundled sample content, so the site always builds.
 import { createClient, type SanityClient } from "@sanity/client";
 import { createImageUrlBuilder } from "@sanity/image-url";
 import type { PortableTextBlock } from "@portabletext/react";
 import sample from "@/content/sample.json";
 
-export type Highlight = { value: string; label: string };
-export type Step = { title: string; text: string };
+// ---- Shapes the components receive --------------------------------------
+export type Img = { url: string; alt: string; width: number; height: number };
+export type Action = { label: string; href: string; external: boolean };
+export type NavItem = { key: string; action: Action; children: Action[] };
 export type SiteSettings = {
   title: string;
   shortTitle: string;
   tagline: string;
+  logo: Img | null;
   address: string;
   phone: string;
   email: string;
-  admissionsBanner?: string;
+  banner: { text: string; action: Action | null } | null;
 };
-export type Page = {
-  slug: string;
-  title: string;
-  kicker?: string;
-  heading: string;
-  intro?: string;
-  body: PortableTextBlock[];
-  highlights: Highlight[];
-  steps: Step[];
-  seoDescription?: string;
+export type Header = { menu: NavItem[]; button: Action | null };
+export type Footer = {
+  logo: Img | null;
+  about?: string;
+  columns: { key: string; heading: string; links: Action[] }[];
+  badges: { key: string; image: Img; url?: string }[];
+  social: { key: string; platform: string; url: string }[];
+  copyright?: string;
+  legalLinks: Action[];
 };
-export type Department = {
-  name: string;
-  shortName?: string;
-  slug: string;
-  programme: string[];
-  description?: string;
-};
-export type Announcement = { title: string; date: string; summary: string };
+export type Department = { name: string; shortName?: string; slug: string; programme: string[]; description?: string; image: Img | null };
+export type Announcement = { key: string; title: string; date: string; summary?: string; image: Img | null; action: Action | null };
+export type Highlight = { _key: string; value: string; label: string };
 
-// ---- Homepage sections -------------------------------------------------
-export type Action = { label: string; href: string; external: boolean };
-type SectionBase = { _key: string };
-export type HeroSection = SectionBase & {
-  _type: "heroSection";
-  kicker?: string;
-  heading: string;
-  intro?: string;
-  image?: { url: string; alt: string } | null;
-  primaryAction?: Action | null;
-  secondaryAction?: Action | null;
-};
-export type StatsSection = SectionBase & { _type: "statsSection"; heading?: string; items: (Highlight & { _key: string })[] };
-export type DepartmentsSection = SectionBase & {
-  _type: "departmentsSection";
-  heading: string;
-  intro?: string;
-  linkLabel?: string;
-  departments: Department[];
-  total: number;
-};
-export type AnnouncementsSection = SectionBase & { _type: "announcementsSection"; heading: string; items: Announcement[] };
-export type TextSection = SectionBase & { _type: "textSection"; heading: string; body: PortableTextBlock[]; action?: Action | null };
-export type CtaSection = SectionBase & { _type: "ctaSection"; heading: string; text?: string; action?: Action | null };
-export type HomeSection = HeroSection | StatsSection | DepartmentsSection | AnnouncementsSection | TextSection | CtaSection;
-export type HomePage = { seoTitle?: string; seoDescription?: string; sections: HomeSection[] };
+type Base = { _key: string };
+export type HeroSection = Base & { _type: "heroSection"; kicker?: string; heading: string; intro?: string; image: Img | null; primaryAction: Action | null; secondaryAction: Action | null };
+export type StatsSection = Base & { _type: "statsSection"; heading?: string; image: Img | null; items: Highlight[] };
+export type DepartmentsSection = Base & { _type: "departmentsSection"; heading: string; intro?: string; linkLabel?: string; departments: Department[]; total: number };
+export type AnnouncementsSection = Base & { _type: "announcementsSection"; heading: string; items: Announcement[] };
+export type TextSection = Base & { _type: "textSection"; heading: string; body: PortableTextBlock[]; image: Img | null; imagePosition: "left" | "right"; action: Action | null };
+export type StepsSection = Base & { _type: "stepsSection"; heading: string; steps: { _key: string; title: string; text?: string }[]; noteHeading?: string; note: PortableTextBlock[]; image: Img | null; action: Action | null };
+export type ContactSection = Base & { _type: "contactSection"; heading?: string; mapUrl?: string; image: Img | null; noteHeading?: string; note: PortableTextBlock[] };
+export type CtaSection = Base & { _type: "ctaSection"; heading: string; text?: string; image: Img | null; action: Action | null };
+export type Section = HeroSection | StatsSection | DepartmentsSection | AnnouncementsSection | TextSection | StepsSection | ContactSection | CtaSection;
+export type PageHeader = { kicker?: string; heading: string; intro?: string; image: Img | null };
+export type Page = { slug: string; title: string; header: PageHeader | null; sections: Section[]; seoTitle?: string; seoDescription?: string };
 
+// ---- Sanity client -----------------------------------------------------
 const projectId = process.env.SANITY_PROJECT_ID;
 const dataset = process.env.SANITY_DATASET || "production";
-
 export const contentSource: "sanity" | "sample" = projectId ? "sanity" : "sample";
 
 const client: SanityClient | null = projectId
@@ -80,13 +63,53 @@ const client: SanityClient | null = projectId
       perspective: "published",
     })
   : null;
-
 const imageBuilder = projectId ? createImageUrlBuilder({ projectId, dataset }) : null;
 
-// Turn plain paragraphs from the sample file into Portable Text blocks,
-// the same format Sanity's rich-text field returns.
-export function toBlocks(paragraphs: string[] = []): PortableTextBlock[] {
-  return paragraphs.map((text, i) => ({
+async function fetchOrNull<T>(query: string, params: Record<string, unknown> = {}): Promise<T | null> {
+  if (!client) return null;
+  return client.fetch<T>(query, params);
+}
+
+// ---- GROQ fragments ----------------------------------------------------
+const IMG = `{"ref": asset._ref, alt, hotspot, crop}`;
+const LINK = `{label, linkType, url, "to": internalPage->{_type, "slug": slug.current}}`;
+const DEPT = `name, shortName, "slug": slug.current, "programme": coalesce(programme, []), description, image${IMG}`;
+const SECTIONS = `sections[]{
+  ...,
+  image${IMG},
+  primaryAction${LINK}, secondaryAction${LINK}, action${LINK},
+  _type == "departmentsSection" => { "chosen": departments[]->{${DEPT}} }
+}`;
+
+// ---- Converters --------------------------------------------------------
+type RawImg = { ref?: string; alt?: string; hotspot?: object; crop?: object } | null | undefined;
+type RawLink = { label?: string; linkType?: string; url?: string; page?: string; to?: { _type: string; slug?: string } | null } | null | undefined;
+type Raw = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
+
+// Image URLs come from Sanity's CDN, cropped to the size each slot needs.
+function toImg(raw: RawImg, width: number, height?: number): Img | null {
+  if (!raw?.ref || !imageBuilder) return null;
+  const [, , dims] = raw.ref.split("-"); // image-<id>-<w>x<h>-<ext>
+  const [w, h] = (dims ?? "1x1").split("x").map(Number);
+  const outH = height ?? Math.round((width * h) / w);
+  let b = imageBuilder.image({ asset: { _ref: raw.ref }, hotspot: raw.hotspot, crop: raw.crop } as never).width(width).auto("format");
+  if (height) b = b.height(height).fit("crop");
+  return { url: b.url(), alt: raw.alt ?? "", width, height: outH };
+}
+
+export function toAction(a: RawLink): Action | null {
+  if (!a?.label) return null;
+  if (a.linkType === "external") return a.url ? { label: a.label, href: a.url, external: true } : null;
+  const slug = a.to ? (a.to._type === "homePage" ? "" : a.to.slug) : a.page === "home" ? "" : a.page;
+  if (slug === undefined || slug === null) return null;
+  return { label: a.label, href: slug ? `/${slug}/` : "/", external: false };
+}
+const actions = (list?: RawLink[]) => (list ?? []).map(toAction).filter(Boolean) as Action[];
+
+export function toBlocks(value: unknown): PortableTextBlock[] {
+  if (!Array.isArray(value)) return [];
+  if (value.length && typeof value[0] !== "string") return value as PortableTextBlock[];
+  return (value as string[]).map((text, i) => ({
     _type: "block",
     _key: `p${i}`,
     style: "normal",
@@ -95,170 +118,163 @@ export function toBlocks(paragraphs: string[] = []): PortableTextBlock[] {
   }));
 }
 
+// ---- Settings, header, footer -----------------------------------------
 export async function getSettings(): Promise<SiteSettings> {
-  if (client) {
-    const s = await client.fetch<SiteSettings | null>(
-      `*[_type == "siteSettings"][0]{title, shortTitle, tagline, address, phone, email, admissionsBanner}`
-    );
-    if (s) return s;
-  }
-  return sample.siteSettings;
+  const s =
+    (await fetchOrNull<Raw>(`*[_id == "siteSettings"][0]{title, shortTitle, tagline, logo${IMG}, address, phone, email, bannerText, bannerLink${LINK}}`)) ??
+    sample.siteSettings;
+  return {
+    title: s.title,
+    shortTitle: s.shortTitle,
+    tagline: s.tagline ?? "",
+    logo: toImg(s.logo, 240),
+    address: s.address ?? "",
+    phone: s.phone ?? "",
+    email: s.email ?? "",
+    banner: s.bannerText ? { text: s.bannerText, action: toAction(s.bannerLink) } : null,
+  };
 }
 
-export async function getPage(slug: string): Promise<Page> {
-  if (client) {
-    const p = await client.fetch<Page | null>(
-      `*[_type == "page" && slug.current == $slug][0]{
-        "slug": slug.current, title, kicker, heading, intro,
-        "body": coalesce(body, []), "highlights": coalesce(highlights, []),
-        "steps": coalesce(steps, []), seoDescription
-      }`,
-      { slug }
-    );
-    if (p) return p;
-  }
-  const p = sample.pages.find((x) => x.slug === slug);
-  if (!p) throw new Error(`No page with slug "${slug}"`);
-  return { ...p, body: toBlocks(p.body), steps: (p as { steps?: Step[] }).steps ?? [] };
+export async function getHeader(): Promise<Header> {
+  const h =
+    (await fetchOrNull<Raw>(`*[_id == "header"][0]{menu[]{_key, link${LINK}, children[]${LINK}}, button${LINK}}`)) ?? sample.header;
+  return {
+    menu: ((h.menu ?? []) as Raw[])
+      .map((m) => ({ key: m._key, action: toAction(m.link), children: actions(m.children) }))
+      .filter((m): m is NavItem => Boolean(m.action)),
+    button: toAction(h.button),
+  };
 }
 
-const DEPARTMENT_FIELDS = `name, shortName, "slug": slug.current, "programme": coalesce(programme, []), description`;
+export async function getFooter(): Promise<Footer> {
+  const f =
+    (await fetchOrNull<Raw>(`*[_id == "footer"][0]{
+      logo${IMG}, about, columns[]{_key, heading, links[]${LINK}},
+      badges[]{_key, image${IMG}, url}, social[]{_key, platform, url}, copyright, legalLinks[]${LINK}
+    }`)) ?? sample.footer;
+  return {
+    logo: toImg(f.logo, 240),
+    about: f.about,
+    columns: ((f.columns ?? []) as Raw[]).map((c) => ({ key: c._key, heading: c.heading, links: actions(c.links) })),
+    badges: ((f.badges ?? []) as Raw[]).flatMap((b) => {
+      const image = toImg(b.image, 240);
+      return image ? [{ key: b._key as string, image, url: (b.url as string) || undefined }] : [];
+    }),
+    social: ((f.social ?? []) as Raw[]).filter((s) => s?.url).map((s) => ({ key: s._key, platform: s.platform, url: s.url })),
+    copyright: f.copyright,
+    legalLinks: actions(f.legalLinks),
+  };
+}
+
+// ---- Departments and announcements ------------------------------------
+function toDepartment(d: Raw): Department {
+  return {
+    name: d.name,
+    shortName: d.shortName,
+    slug: d.slug,
+    programme: d.programme ?? [],
+    description: d.description ?? undefined,
+    image: toImg(d.image, 720, 420),
+  };
+}
 
 export async function getDepartments(): Promise<Department[]> {
-  if (client) {
-    const d = await client.fetch<Department[]>(
-      `*[_type == "department"] | order(coalesce(sortOrder, order, 999) asc, name asc){${DEPARTMENT_FIELDS}}`
-    );
-    if (d.length) return d;
-  }
-  return [...sample.departments].sort((a, b) => a.sortOrder - b.sortOrder);
+  const d = await fetchOrNull<Raw[]>(`*[_type == "department"] | order(coalesce(sortOrder, 999) asc, name asc){${DEPT}}`);
+  if (d?.length) return d.map(toDepartment);
+  return [...sample.departments].sort((a, b) => a.sortOrder - b.sortOrder).map(toDepartment);
 }
 
 export async function getAnnouncements(limit = 3): Promise<Announcement[]> {
-  if (client) {
-    const a = await client.fetch<Announcement[]>(
-      `*[_type == "announcement"] | order(date desc)[0...$limit]{title, date, summary}`,
-      { limit }
-    );
-    if (a.length) return a;
-  }
-  return [...sample.announcements].sort((a, b) => b.date.localeCompare(a.date)).slice(0, limit);
+  const a = await fetchOrNull<Raw[]>(
+    `*[_type == "announcement"] | order(date desc)[0...$limit]{_id, title, date, summary, image${IMG}, link${LINK}}`,
+    { limit }
+  );
+  const list: Raw[] = a?.length ? a : [...sample.announcements].sort((x, y) => y.date.localeCompare(x.date)).slice(0, limit);
+  return list.map((n, i) => ({
+    key: n._id ?? `a${i}`,
+    title: n.title,
+    date: n.date,
+    summary: n.summary,
+    image: toImg(n.image, 240, 180),
+    action: toAction(n.link),
+  }));
 }
 
-// ---- Homepage ----------------------------------------------------------
-type RawAction = { label?: string; linkType?: string; page?: string; url?: string } | null | undefined;
-type RawSection = Record<string, unknown> & { _key: string; _type: string; display?: string };
-
-function toAction(a: RawAction): Action | null {
-  if (!a?.label) return null;
-  const external = a.linkType === "external";
-  const href = external ? a.url : a.page;
-  return href ? { label: a.label, href, external } : null;
-}
-
-const HOME_QUERY = `*[_type == "homePage" && _id == "homePage"][0]{
-  seoTitle, seoDescription,
-  sections[]{
-    ...,
-    _type == "heroSection" => {
-      "image": select(defined(image.asset) => {"ref": image.asset._ref, "alt": coalesce(image.alt, ""), "hotspot": image.hotspot, "crop": image.crop})
-    },
-    _type == "departmentsSection" => {
-      "chosen": departments[]->{${DEPARTMENT_FIELDS}}
-    }
-  }
-}`;
-
-// Resolves each section into exactly what its component renders: buttons
-// become hrefs, the departments and announcements sections get their lists.
-export async function getHomePage(): Promise<HomePage> {
-  let raw: { seoTitle?: string; seoDescription?: string; sections?: RawSection[] } | null = null;
-  if (client) raw = await client.fetch(HOME_QUERY);
-  if (!raw?.sections?.length) raw = sample.homePage as unknown as typeof raw;
-
-  const allDepartments = await getDepartments();
-  const sections: HomeSection[] = [];
-  for (const s of raw!.sections ?? []) {
-    if (s.display === "hide") continue;
+// ---- Sections ----------------------------------------------------------
+async function resolveSections(raw: Raw[] | undefined): Promise<Section[]> {
+  const out: Section[] = [];
+  let allDepartments: Department[] | null = null;
+  for (const s of raw ?? []) {
+    if (!s || s.display === "hide") continue;
+    const base = { _key: s._key };
     switch (s._type) {
-      case "heroSection": {
-        const img = s.image as { ref: string; alt: string; hotspot?: object; crop?: object } | null | undefined;
-        sections.push({
-          _key: s._key,
-          _type: "heroSection",
-          kicker: s.kicker as string | undefined,
-          heading: (s.heading as string) ?? "",
-          intro: s.intro as string | undefined,
-          image:
-            img && imageBuilder
-              ? { url: imageBuilder.image({ asset: { _ref: img.ref }, ...img }).width(1400).height(1020).fit("crop").auto("format").url(), alt: img.alt }
-              : null,
-          primaryAction: toAction(s.primaryAction as RawAction),
-          secondaryAction: toAction(s.secondaryAction as RawAction),
-        });
+      case "heroSection":
+        out.push({ ...base, _type: s._type, kicker: s.kicker, heading: s.heading ?? "", intro: s.intro, image: toImg(s.image, 1400, 1020), primaryAction: toAction(s.primaryAction), secondaryAction: toAction(s.secondaryAction) });
         break;
-      }
       case "statsSection":
-        sections.push({
-          _key: s._key,
-          _type: "statsSection",
-          heading: s.heading as string | undefined,
-          items: ((s.items as (Highlight & { _key: string })[]) ?? []).filter((i) => i?.value),
-        });
+        out.push({ ...base, _type: s._type, heading: s.heading, image: toImg(s.image, 900, 640), items: (s.items ?? []).filter((i: Raw) => i?.value) });
         break;
       case "departmentsSection": {
-        const chosen = ((s.chosen as (Department | null)[]) ?? []).filter(Boolean) as Department[];
-        const list = s.selection === "chosen" ? chosen : allDepartments.slice(0, (s.limit as number) || 6);
-        sections.push({
-          _key: s._key,
-          _type: "departmentsSection",
-          heading: (s.heading as string) || "Departments",
-          intro: s.intro as string | undefined,
-          linkLabel: s.linkLabel as string | undefined,
-          departments: list,
-          total: allDepartments.length,
-        });
+        allDepartments ??= await getDepartments();
+        const chosen = ((s.chosen ?? []) as Raw[]).filter(Boolean).map(toDepartment);
+        const list =
+          s.selection === "chosen" ? chosen : s.selection === "all" ? allDepartments : allDepartments.slice(0, s.limit || 6);
+        out.push({ ...base, _type: s._type, heading: s.heading || "Departments", intro: s.intro, linkLabel: s.linkLabel || undefined, departments: list, total: allDepartments.length });
         break;
       }
       case "announcementsSection":
-        sections.push({
-          _key: s._key,
-          _type: "announcementsSection",
-          heading: (s.heading as string) || "Announcements",
-          items: await getAnnouncements((s.count as number) || 3),
-        });
+        out.push({ ...base, _type: s._type, heading: s.heading || "Announcements", items: await getAnnouncements(s.count || 3) });
         break;
-      case "textSection": {
-        const body = s.body as (PortableTextBlock | string)[] | undefined;
-        sections.push({
-          _key: s._key,
-          _type: "textSection",
-          heading: (s.heading as string) ?? "",
-          body: body?.length && typeof body[0] === "string" ? toBlocks(body as string[]) : ((body as PortableTextBlock[]) ?? []),
-          action: toAction(s.action as RawAction),
-        });
+      case "textSection":
+        out.push({ ...base, _type: s._type, heading: s.heading ?? "", body: toBlocks(s.body), image: toImg(s.image, 900), imagePosition: s.imagePosition === "left" ? "left" : "right", action: toAction(s.action) });
         break;
-      }
+      case "stepsSection":
+        out.push({ ...base, _type: s._type, heading: s.heading ?? "", steps: s.steps ?? [], noteHeading: s.noteHeading, note: toBlocks(s.note), image: toImg(s.image, 720, 420), action: toAction(s.action) });
+        break;
+      case "contactSection":
+        out.push({ ...base, _type: s._type, heading: s.heading, mapUrl: s.mapUrl, image: toImg(s.image, 720, 420), noteHeading: s.noteHeading, note: toBlocks(s.note) });
+        break;
       case "ctaSection":
-        sections.push({
-          _key: s._key,
-          _type: "ctaSection",
-          heading: (s.heading as string) ?? "",
-          text: s.text as string | undefined,
-          action: toAction(s.action as RawAction),
-        });
+        out.push({ ...base, _type: s._type, heading: s.heading ?? "", text: s.text, image: toImg(s.image, 1600, 600), action: toAction(s.action) });
         break;
     }
   }
-  return { seoTitle: raw!.seoTitle || undefined, seoDescription: raw!.seoDescription, sections };
+  return out;
+}
+
+// ---- Homepage and pages -----------------------------------------------
+export async function getHomePage(): Promise<Page> {
+  let raw = await fetchOrNull<Raw>(`*[_id == "homePage"][0]{seoTitle, seoDescription, ${SECTIONS}}`);
+  if (!raw?.sections?.length) raw = sample.homePage;
+  return { slug: "", title: "Home", header: null, sections: await resolveSections(raw!.sections), seoTitle: raw!.seoTitle || undefined, seoDescription: raw!.seoDescription };
+}
+
+// Pages come from Sanity once any page exists there, otherwise from the sample.
+async function rawPages(): Promise<Raw[]> {
+  const p = await fetchOrNull<Raw[]>(
+    `*[_type == "page" && defined(slug.current)]{"slug": slug.current, title, header{kicker, heading, intro, image${IMG}}, seoTitle, seoDescription, ${SECTIONS}}`
+  );
+  return p?.length ? p : (sample.pages as Raw[]);
+}
+
+export async function getPageSlugs(): Promise<string[]> {
+  return (await rawPages()).map((p) => p.slug);
+}
+
+export async function getPage(slug: string): Promise<Page | null> {
+  const p = (await rawPages()).find((x) => x.slug === slug);
+  if (!p) return null;
+  return {
+    slug: p.slug,
+    title: p.title,
+    header: p.header?.heading ? { kicker: p.header.kicker, heading: p.header.heading, intro: p.header.intro, image: toImg(p.header.image, 900, 640) } : null,
+    sections: await resolveSections(p.sections),
+    seoTitle: p.seoTitle || undefined,
+    seoDescription: p.seoDescription,
+  };
 }
 
 export function formatDate(iso: string): string {
   const [y, m, d] = iso.split("-").map(Number);
-  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-IN", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-    timeZone: "UTC",
-  });
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 }

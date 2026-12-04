@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import HomeSections from "@/components/HomeSections";
-import { getHomePage } from "@/lib/content";
+import Sections from "@/components/Sections";
+import { getHomePage, getSettings } from "@/lib/content";
 
 export async function generateMetadata(): Promise<Metadata> {
   const home = await getHomePage();
@@ -12,6 +12,6 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Home() {
-  const home = await getHomePage();
-  return <HomeSections sections={home.sections} />;
+  const [home, settings] = await Promise.all([getHomePage(), getSettings()]);
+  return <Sections sections={home.sections} settings={settings} hasPageHeader={false} />;
 }

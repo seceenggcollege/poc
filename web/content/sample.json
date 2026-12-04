@@ -3,90 +3,438 @@
     "title": "Sri Eshwar College of Engineering",
     "shortTitle": "SECE",
     "tagline": "Autonomous engineering college in Coimbatore, affiliated to Anna University.",
+    "logo": null,
     "address": "Kondampatti Post, Vadasithur (via), Coimbatore – 641 202, Tamil Nadu, India",
     "phone": "+91 4259 200300",
     "email": "sece@sece.ac.in",
-    "admissionsBanner": "Admissions 2027–28 are open for B.E. and B.Tech programmes."
+    "bannerText": "Admissions 2027–28 are open for B.E. and B.Tech programmes.",
+    "bannerLink": {
+      "_type": "link",
+      "label": "How to apply",
+      "linkType": "internal",
+      "page": "admissions",
+      "url": null
+    }
+  },
+  "header": {
+    "menu": [
+      {
+        "_key": "m0",
+        "link": {
+          "_type": "link",
+          "label": "Home",
+          "linkType": "internal",
+          "page": "home",
+          "url": null
+        }
+      },
+      {
+        "_key": "m1",
+        "link": {
+          "_type": "link",
+          "label": "About",
+          "linkType": "internal",
+          "page": "about",
+          "url": null
+        },
+        "children": []
+      },
+      {
+        "_key": "m2",
+        "link": {
+          "_type": "link",
+          "label": "Departments",
+          "linkType": "internal",
+          "page": "departments",
+          "url": null
+        }
+      },
+      {
+        "_key": "m3",
+        "link": {
+          "_type": "link",
+          "label": "Admissions",
+          "linkType": "internal",
+          "page": "admissions",
+          "url": null
+        },
+        "children": [
+          {
+            "_type": "link",
+            "label": "How to apply",
+            "linkType": "internal",
+            "page": "admissions",
+            "url": null,
+            "_key": "c0"
+          },
+          {
+            "_type": "link",
+            "label": "Contact admissions",
+            "linkType": "internal",
+            "page": "contact",
+            "url": null,
+            "_key": "c1"
+          }
+        ]
+      },
+      {
+        "_key": "m4",
+        "link": {
+          "_type": "link",
+          "label": "Contact",
+          "linkType": "internal",
+          "page": "contact",
+          "url": null
+        }
+      }
+    ],
+    "button": {
+      "_type": "link",
+      "label": "Apply now",
+      "linkType": "internal",
+      "page": "admissions",
+      "url": null
+    }
+  },
+  "footer": {
+    "logo": null,
+    "about": "Autonomous engineering college in Coimbatore, affiliated to Anna University.",
+    "columns": [
+      {
+        "_key": "f0",
+        "heading": "Explore",
+        "links": [
+          {
+            "_key": "l0",
+            "_type": "link",
+            "label": "Home",
+            "linkType": "internal",
+            "page": "home",
+            "url": null
+          },
+          {
+            "_key": "l1",
+            "_type": "link",
+            "label": "About",
+            "linkType": "internal",
+            "page": "about",
+            "url": null
+          },
+          {
+            "_key": "l2",
+            "_type": "link",
+            "label": "Departments",
+            "linkType": "internal",
+            "page": "departments",
+            "url": null
+          }
+        ]
+      },
+      {
+        "_key": "f1",
+        "heading": "Students",
+        "links": [
+          {
+            "_key": "l0",
+            "_type": "link",
+            "label": "Admissions",
+            "linkType": "internal",
+            "page": "admissions",
+            "url": null
+          },
+          {
+            "_key": "l1",
+            "_type": "link",
+            "label": "Contact",
+            "linkType": "internal",
+            "page": "contact",
+            "url": null
+          }
+        ]
+      }
+    ],
+    "badges": [],
+    "social": [],
+    "copyright": "© 2026 Sri Eshwar College of Engineering",
+    "legalLinks": []
+  },
+  "homePage": {
+    "seoTitle": "",
+    "seoDescription": "Sri Eshwar College of Engineering, Coimbatore: autonomous engineering college offering B.E., B.Tech, M.E. and M.Tech programmes.",
+    "sections": [
+      {
+        "_key": "hero",
+        "_type": "heroSection",
+        "display": "show",
+        "kicker": "Coimbatore · Since 2008",
+        "heading": "Engineers ready for industry from day one",
+        "intro": "SECE pairs the Anna University curriculum with industry-integrated learning, active research and a green campus at the foot of the Western Ghats.",
+        "primaryAction": {
+          "_type": "link",
+          "label": "How to apply",
+          "linkType": "internal",
+          "page": "admissions",
+          "url": null
+        },
+        "secondaryAction": {
+          "_type": "link",
+          "label": "Explore departments",
+          "linkType": "internal",
+          "page": "departments",
+          "url": null
+        }
+      },
+      {
+        "_key": "stats",
+        "_type": "statsSection",
+        "display": "show",
+        "items": [
+          {
+            "_key": "s0",
+            "_type": "statItem",
+            "value": "2008",
+            "label": "Year established"
+          },
+          {
+            "_key": "s1",
+            "_type": "statItem",
+            "value": "55%",
+            "label": "Faculty with PhDs"
+          },
+          {
+            "_key": "s2",
+            "_type": "statItem",
+            "value": "120+",
+            "label": "Research scholars"
+          },
+          {
+            "_key": "s3",
+            "_type": "statItem",
+            "value": "₹1 Cr+",
+            "label": "Research incentives"
+          }
+        ]
+      },
+      {
+        "_key": "depts",
+        "_type": "departmentsSection",
+        "display": "show",
+        "heading": "Departments",
+        "selection": "first",
+        "limit": 6,
+        "linkLabel": "All departments"
+      },
+      {
+        "_key": "news",
+        "_type": "announcementsSection",
+        "display": "show",
+        "heading": "Announcements",
+        "count": 3
+      },
+      {
+        "_key": "learn",
+        "_type": "textSection",
+        "display": "show",
+        "heading": "Learning by building",
+        "body": [
+          "Students learn by building: labs, internships and industry projects run alongside the curriculum from the first year.",
+          "Our faculty supervise doctoral research and work with partner universities around the world."
+        ],
+        "action": {
+          "_type": "link",
+          "label": "About SECE",
+          "linkType": "internal",
+          "page": "about",
+          "url": null
+        }
+      },
+      {
+        "_key": "cta",
+        "_type": "ctaSection",
+        "display": "show",
+        "heading": "Start your engineering journey",
+        "text": "Talk to the admissions office about programmes, eligibility and fees.",
+        "action": {
+          "_type": "link",
+          "label": "Contact admissions",
+          "linkType": "internal",
+          "page": "contact",
+          "url": null
+        }
+      }
+    ]
   },
   "pages": [
     {
-      "slug": "about",
       "title": "About",
-      "kicker": "About SECE",
-      "heading": "A young college with a research-first mindset",
-      "intro": "Founded in 2008 in Kinathukadavu, Coimbatore, SECE has grown into one of Tamil Nadu's sought-after private engineering colleges.",
-      "body": [
-        "Sri Eshwar College of Engineering is a private, self-financing institution approved by AICTE and affiliated to Anna University, Chennai. The college is autonomous and accredited by NAAC.",
-        "Teaching is in English and built around experiential learning: every programme combines classroom theory with labs, projects and time in industry.",
-        "The Centre for Research and Development supports faculty and doctoral scholars, funds research incentives and promotes high standards of integrity in academic research.",
-        "Beyond academics, students take part in the NCC unit, clubs, sports, fine arts and community outreach, supported by hostels, transport, a library and a medical centre on campus."
-      ],
-      "highlights": [
+      "slug": "about",
+      "header": {
+        "kicker": "About SECE",
+        "heading": "A young college with a research-first mindset",
+        "intro": "Founded in 2008 in Kinathukadavu, Coimbatore, SECE has grown into one of Tamil Nadu's sought-after private engineering colleges.",
+        "image": null
+      },
+      "seoDescription": "About Sri Eshwar College of Engineering: history, accreditation, research and campus life.",
+      "sections": [
         {
-          "value": "50+",
-          "label": "Anna University research supervisors"
+          "_key": "a1",
+          "_type": "textSection",
+          "display": "show",
+          "heading": "Who we are",
+          "body": [
+            "Sri Eshwar College of Engineering is a private, self-financing institution approved by AICTE and affiliated to Anna University, Chennai. The college is autonomous and accredited by NAAC.",
+            "Teaching is in English and built around experiential learning: every programme combines classroom theory with labs, projects and time in industry.",
+            "The Centre for Research and Development supports faculty and doctoral scholars, funds research incentives and promotes high standards of integrity in academic research.",
+            "Beyond academics, students take part in the NCC unit, clubs, sports, fine arts and community outreach, supported by hostels, transport, a library and a medical centre on campus."
+          ],
+          "image": null,
+          "imagePosition": "right"
         },
         {
-          "value": "120+",
-          "label": "Research scholars"
+          "_key": "a2",
+          "_type": "statsSection",
+          "display": "show",
+          "heading": "Research at SECE",
+          "items": [
+            {
+              "_key": "s0",
+              "_type": "statItem",
+              "value": "50+",
+              "label": "Anna University research supervisors"
+            },
+            {
+              "_key": "s1",
+              "_type": "statItem",
+              "value": "120+",
+              "label": "Research scholars"
+            },
+            {
+              "_key": "s2",
+              "_type": "statItem",
+              "value": "55%",
+              "label": "Faculty with PhDs"
+            }
+          ]
         },
         {
-          "value": "55%",
-          "label": "Faculty with PhDs"
+          "_key": "a3",
+          "_type": "ctaSection",
+          "display": "show",
+          "heading": "See what you can study",
+          "text": "Explore undergraduate and postgraduate programmes across eleven departments.",
+          "action": {
+            "_type": "link",
+            "label": "View departments",
+            "linkType": "internal",
+            "page": "departments",
+            "url": null
+          }
         }
-      ],
-      "seoDescription": "About Sri Eshwar College of Engineering: history, accreditation, research and campus life."
+      ]
     },
     {
-      "slug": "departments",
       "title": "Departments",
-      "kicker": "Departments",
-      "heading": "Programmes across engineering and technology",
-      "intro": "Undergraduate and postgraduate programmes taught by research-active faculty, with industry projects built into every year.",
-      "body": [],
-      "highlights": [],
-      "seoDescription": "Departments and programmes at Sri Eshwar College of Engineering."
-    },
-    {
-      "slug": "admissions",
-      "title": "Admissions",
-      "kicker": "Admissions 2027–28",
-      "heading": "How to apply",
-      "intro": "Admission to B.E. and B.Tech is on merit; M.E. and M.Tech admission is based on GATE or TANCET scores.",
-      "body": [
-        "The medium of instruction is English, so candidates should have studied in English medium or taken English as a subject in their qualifying examination.",
-        "For fee details, scholarships and hostel availability, contact the admissions office."
-      ],
-      "steps": [
+      "slug": "departments",
+      "header": {
+        "kicker": "Departments",
+        "heading": "Programmes across engineering and technology",
+        "intro": "Undergraduate and postgraduate programmes taught by research-active faculty, with industry projects built into every year.",
+        "image": null
+      },
+      "seoDescription": "Departments and programmes at Sri Eshwar College of Engineering.",
+      "sections": [
         {
-          "title": "Check your eligibility",
-          "text": "B.E./B.Tech: merit rank in the qualifying examination. M.E./M.Tech: a valid GATE or TANCET score."
-        },
-        {
-          "title": "Submit your application",
-          "text": "Apply through counselling or directly to the college, with mark sheets and identity documents."
-        },
-        {
-          "title": "Document verification",
-          "text": "Bring original certificates to the admissions office for verification."
-        },
-        {
-          "title": "Confirm your seat",
-          "text": "Pay the first-year fee to confirm admission and receive your joining instructions."
+          "_key": "d1",
+          "_type": "departmentsSection",
+          "display": "show",
+          "heading": "All departments",
+          "selection": "all",
+          "linkLabel": ""
         }
-      ],
-      "highlights": [],
-      "seoDescription": "Admission process, eligibility and steps to apply at Sri Eshwar College of Engineering."
+      ]
     },
     {
-      "slug": "contact",
+      "title": "Admissions",
+      "slug": "admissions",
+      "header": {
+        "kicker": "Admissions 2027–28",
+        "heading": "How to apply",
+        "intro": "Admission to B.E. and B.Tech is on merit; M.E. and M.Tech admission is based on GATE or TANCET scores.",
+        "image": null
+      },
+      "seoDescription": "Admission process, eligibility and steps to apply at Sri Eshwar College of Engineering.",
+      "sections": [
+        {
+          "_key": "ad1",
+          "_type": "stepsSection",
+          "display": "show",
+          "heading": "Four steps to join",
+          "steps": [
+            {
+              "_key": "st0",
+              "_type": "step",
+              "title": "Check your eligibility",
+              "text": "B.E./B.Tech: merit rank in the qualifying examination. M.E./M.Tech: a valid GATE or TANCET score."
+            },
+            {
+              "_key": "st1",
+              "_type": "step",
+              "title": "Submit your application",
+              "text": "Apply through counselling or directly to the college, with mark sheets and identity documents."
+            },
+            {
+              "_key": "st2",
+              "_type": "step",
+              "title": "Document verification",
+              "text": "Bring original certificates to the admissions office for verification."
+            },
+            {
+              "_key": "st3",
+              "_type": "step",
+              "title": "Confirm your seat",
+              "text": "Pay the first-year fee to confirm admission and receive your joining instructions."
+            }
+          ],
+          "noteHeading": "Good to know",
+          "note": [
+            "The medium of instruction is English, so candidates should have studied in English medium or taken English as a subject in their qualifying examination.",
+            "For fee details, scholarships and hostel availability, contact the admissions office."
+          ],
+          "image": null,
+          "action": {
+            "_type": "link",
+            "label": "Contact admissions",
+            "linkType": "internal",
+            "page": "contact",
+            "url": null
+          }
+        }
+      ]
+    },
+    {
       "title": "Contact",
-      "kicker": "Contact",
-      "heading": "Visit or write to us",
-      "intro": "The campus is on the Coimbatore–Pollachi corridor at Kinathukadavu. Office hours are Monday to Saturday, 9:00 am to 5:00 pm.",
-      "body": [],
-      "highlights": [],
-      "seoDescription": "Address, phone and email for Sri Eshwar College of Engineering, Coimbatore."
+      "slug": "contact",
+      "header": {
+        "kicker": "Contact",
+        "heading": "Visit or write to us",
+        "intro": "The campus is on the Coimbatore–Pollachi corridor at Kinathukadavu. Office hours are Monday to Saturday, 9:00 am to 5:00 pm.",
+        "image": null
+      },
+      "seoDescription": "Address, phone and email for Sri Eshwar College of Engineering, Coimbatore.",
+      "sections": [
+        {
+          "_key": "c1",
+          "_type": "contactSection",
+          "display": "show",
+          "heading": "Contact details",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sri+Eshwar+College+of+Engineering+Coimbatore",
+          "image": null,
+          "noteHeading": "Online enquiry form",
+          "note": [
+            "In the full build, an enquiry form here sends messages to the admissions inbox through a secure server function with spam protection. This static proof of concept lists the contact details instead."
+          ]
+        }
+      ]
     }
   ],
   "departments": [
@@ -219,107 +567,5 @@
       "date": "2026-11-05",
       "summary": "Recruiters begin campus drives for the final-year batch."
     }
-  ],
-  "homePage": {
-    "seoTitle": "",
-    "seoDescription": "Sri Eshwar College of Engineering, Coimbatore: autonomous engineering college offering B.E., B.Tech, M.E. and M.Tech programmes.",
-    "sections": [
-      {
-        "_key": "hero",
-        "_type": "heroSection",
-        "display": "show",
-        "kicker": "Coimbatore · Since 2008",
-        "heading": "Engineers ready for industry from day one",
-        "intro": "SECE pairs the Anna University curriculum with industry-integrated learning, active research and a green campus at the foot of the Western Ghats.",
-        "primaryAction": {
-          "_type": "callToAction",
-          "label": "How to apply",
-          "linkType": "internal",
-          "page": "/admissions/"
-        },
-        "secondaryAction": {
-          "_type": "callToAction",
-          "label": "Explore departments",
-          "linkType": "internal",
-          "page": "/departments/"
-        }
-      },
-      {
-        "_key": "stats",
-        "_type": "statsSection",
-        "display": "show",
-        "items": [
-          {
-            "_key": "s0",
-            "_type": "statItem",
-            "value": "2008",
-            "label": "Year established"
-          },
-          {
-            "_key": "s1",
-            "_type": "statItem",
-            "value": "55%",
-            "label": "Faculty with PhDs"
-          },
-          {
-            "_key": "s2",
-            "_type": "statItem",
-            "value": "120+",
-            "label": "Research scholars"
-          },
-          {
-            "_key": "s3",
-            "_type": "statItem",
-            "value": "₹1 Cr+",
-            "label": "Research incentives"
-          }
-        ]
-      },
-      {
-        "_key": "depts",
-        "_type": "departmentsSection",
-        "display": "show",
-        "heading": "Departments",
-        "selection": "first",
-        "limit": 6,
-        "linkLabel": "All departments"
-      },
-      {
-        "_key": "news",
-        "_type": "announcementsSection",
-        "display": "show",
-        "heading": "Announcements",
-        "count": 3
-      },
-      {
-        "_key": "learn",
-        "_type": "textSection",
-        "display": "show",
-        "heading": "Learning by building",
-        "body": [
-          "Students learn by building: labs, internships and industry projects run alongside the curriculum from the first year.",
-          "Our faculty supervise doctoral research and work with partner universities around the world."
-        ],
-        "action": {
-          "_type": "callToAction",
-          "label": "About SECE",
-          "linkType": "internal",
-          "page": "/about/"
-        }
-      },
-      {
-        "_key": "cta",
-        "_type": "ctaSection",
-        "display": "show",
-        "heading": "Start your engineering journey",
-        "text": "Talk to the admissions office about programmes, eligibility and fees.",
-        "action": {
-          "_type": "callToAction",
-          "label": "Contact admissions",
-          "linkType": "internal",
-          "page": "/contact/"
-        }
-      }
-    ]
-  }
+  ]
 }
