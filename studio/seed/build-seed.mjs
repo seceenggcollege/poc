@@ -38,10 +38,20 @@ const docs = [
     _type: "department",
     name: d.name,
     slug: { _type: "slug", current: d.slug },
+    shortName: d.shortName,
     programme: d.programme,
     description: d.description,
-    order: d.order,
+    sortOrder: d.sortOrder,
   })),
+  {
+    _id: "homePage",
+    _type: "homePage",
+    seoTitle: sample.homePage.seoTitle || undefined,
+    seoDescription: sample.homePage.seoDescription,
+    sections: sample.homePage.sections.map((sec) =>
+      sec._type === "textSection" ? { ...sec, body: blocks(sec.body) } : sec
+    ),
+  },
   ...sample.announcements.map((a, i) => ({ _id: `announcement-${i + 1}`, _type: "announcement", ...a })),
 ];
 

@@ -10,24 +10,6 @@
   },
   "pages": [
     {
-      "slug": "home",
-      "title": "Home",
-      "kicker": "Coimbatore · Since 2008",
-      "heading": "Engineers ready for industry from day one",
-      "intro": "SECE pairs the Anna University curriculum with industry-integrated learning, active research and a green campus at the foot of the Western Ghats.",
-      "body": [
-        "Students learn by building: labs, internships and industry projects run alongside the curriculum from the first year.",
-        "Our faculty supervise doctoral research and work with partner universities around the world."
-      ],
-      "highlights": [
-        { "value": "2008", "label": "Year established" },
-        { "value": "55%", "label": "Faculty with PhDs" },
-        { "value": "120+", "label": "Research scholars" },
-        { "value": "₹1 Cr+", "label": "Research incentives" }
-      ],
-      "seoDescription": "Sri Eshwar College of Engineering, Coimbatore: autonomous engineering college offering B.E., B.Tech, M.E. and M.Tech programmes."
-    },
-    {
       "slug": "about",
       "title": "About",
       "kicker": "About SECE",
@@ -40,9 +22,18 @@
         "Beyond academics, students take part in the NCC unit, clubs, sports, fine arts and community outreach, supported by hostels, transport, a library and a medical centre on campus."
       ],
       "highlights": [
-        { "value": "50+", "label": "Anna University research supervisors" },
-        { "value": "120+", "label": "Research scholars" },
-        { "value": "55%", "label": "Faculty with PhDs" }
+        {
+          "value": "50+",
+          "label": "Anna University research supervisors"
+        },
+        {
+          "value": "120+",
+          "label": "Research scholars"
+        },
+        {
+          "value": "55%",
+          "label": "Faculty with PhDs"
+        }
       ],
       "seoDescription": "About Sri Eshwar College of Engineering: history, accreditation, research and campus life."
     },
@@ -67,10 +58,22 @@
         "For fee details, scholarships and hostel availability, contact the admissions office."
       ],
       "steps": [
-        { "title": "Check your eligibility", "text": "B.E./B.Tech: merit rank in the qualifying examination. M.E./M.Tech: a valid GATE or TANCET score." },
-        { "title": "Submit your application", "text": "Apply through counselling or directly to the college, with mark sheets and identity documents." },
-        { "title": "Document verification", "text": "Bring original certificates to the admissions office for verification." },
-        { "title": "Confirm your seat", "text": "Pay the first-year fee to confirm admission and receive your joining instructions." }
+        {
+          "title": "Check your eligibility",
+          "text": "B.E./B.Tech: merit rank in the qualifying examination. M.E./M.Tech: a valid GATE or TANCET score."
+        },
+        {
+          "title": "Submit your application",
+          "text": "Apply through counselling or directly to the college, with mark sheets and identity documents."
+        },
+        {
+          "title": "Document verification",
+          "text": "Bring original certificates to the admissions office for verification."
+        },
+        {
+          "title": "Confirm your seat",
+          "text": "Pay the first-year fee to confirm admission and receive your joining instructions."
+        }
       ],
       "highlights": [],
       "seoDescription": "Admission process, eligibility and steps to apply at Sri Eshwar College of Engineering."
@@ -87,21 +90,236 @@
     }
   ],
   "departments": [
-    { "name": "Computer Science and Engineering", "slug": "cse", "programme": ["UG", "PG"], "description": "Software, systems and theory, with specialisations in emerging computing.", "order": 1 },
-    { "name": "Computer Science and Engineering (Cybersecurity)", "slug": "cse-cybersecurity", "programme": ["UG"], "description": "Secure systems, networks and digital forensics.", "order": 2 },
-    { "name": "Artificial Intelligence and Data Science", "slug": "aids", "programme": ["UG"], "description": "Machine learning, data engineering and applied AI.", "order": 3 },
-    { "name": "Information Technology", "slug": "it", "programme": ["UG"], "description": "Web, cloud and enterprise information systems.", "order": 4 },
-    { "name": "Computer Science and Business Systems", "slug": "csbs", "programme": ["UG"], "description": "Computing combined with management and business skills.", "order": 5 },
-    { "name": "Computer and Communication Engineering", "slug": "cce", "programme": ["UG"], "description": "Where computing meets communication networks.", "order": 6 },
-    { "name": "Electronics and Communication Engineering", "slug": "ece", "programme": ["UG"], "description": "Circuits, signals, embedded and communication systems.", "order": 7 },
-    { "name": "Electronics Engineering (VLSI Design and Technology)", "slug": "vlsi", "programme": ["UG"], "description": "Chip design, verification and semiconductor technology.", "order": 8 },
-    { "name": "Electrical and Electronics Engineering", "slug": "eee", "programme": ["UG"], "description": "Power systems, drives and renewable energy.", "order": 9 },
-    { "name": "Mechanical Engineering", "slug": "mech", "programme": ["UG", "PG"], "description": "Design, manufacturing and thermal engineering.", "order": 10 },
-    { "name": "Science and Humanities", "slug": "sh", "programme": ["UG"], "description": "Mathematics, sciences and communication skills for every first-year student.", "order": 11 }
+    {
+      "name": "Computer Science and Engineering",
+      "slug": "cse",
+      "programme": [
+        "UG",
+        "PG"
+      ],
+      "description": "Software, systems and theory, with specialisations in emerging computing.",
+      "shortName": "CSE",
+      "sortOrder": 10
+    },
+    {
+      "name": "Computer Science and Engineering (Cybersecurity)",
+      "slug": "cse-cybersecurity",
+      "programme": [
+        "UG"
+      ],
+      "description": "Secure systems, networks and digital forensics.",
+      "shortName": "CSE (Cyber)",
+      "sortOrder": 20
+    },
+    {
+      "name": "Artificial Intelligence and Data Science",
+      "slug": "aids",
+      "programme": [
+        "UG"
+      ],
+      "description": "Machine learning, data engineering and applied AI.",
+      "shortName": "AI and DS",
+      "sortOrder": 30
+    },
+    {
+      "name": "Information Technology",
+      "slug": "it",
+      "programme": [
+        "UG"
+      ],
+      "description": "Web, cloud and enterprise information systems.",
+      "shortName": "IT",
+      "sortOrder": 40
+    },
+    {
+      "name": "Computer Science and Business Systems",
+      "slug": "csbs",
+      "programme": [
+        "UG"
+      ],
+      "description": "Computing combined with management and business skills.",
+      "shortName": "CSBS",
+      "sortOrder": 50
+    },
+    {
+      "name": "Computer and Communication Engineering",
+      "slug": "cce",
+      "programme": [
+        "UG"
+      ],
+      "description": "Where computing meets communication networks.",
+      "shortName": "CCE",
+      "sortOrder": 60
+    },
+    {
+      "name": "Electronics and Communication Engineering",
+      "slug": "ece",
+      "programme": [
+        "UG"
+      ],
+      "description": "Circuits, signals, embedded and communication systems.",
+      "shortName": "ECE",
+      "sortOrder": 70
+    },
+    {
+      "name": "Electronics Engineering (VLSI Design and Technology)",
+      "slug": "vlsi",
+      "programme": [
+        "UG"
+      ],
+      "description": "Chip design, verification and semiconductor technology.",
+      "shortName": "VLSI",
+      "sortOrder": 80
+    },
+    {
+      "name": "Electrical and Electronics Engineering",
+      "slug": "eee",
+      "programme": [
+        "UG"
+      ],
+      "description": "Power systems, drives and renewable energy.",
+      "shortName": "EEE",
+      "sortOrder": 90
+    },
+    {
+      "name": "Mechanical Engineering",
+      "slug": "mech",
+      "programme": [
+        "UG",
+        "PG"
+      ],
+      "description": "Design, manufacturing and thermal engineering.",
+      "shortName": "Mechanical",
+      "sortOrder": 100
+    },
+    {
+      "name": "Science and Humanities",
+      "slug": "sh",
+      "programme": [
+        "UG"
+      ],
+      "description": "Mathematics, sciences and communication skills for every first-year student.",
+      "shortName": "S&H",
+      "sortOrder": 110
+    }
   ],
   "announcements": [
-    { "title": "Admissions 2027–28 open", "date": "2026-12-01", "summary": "Applications for B.E. and B.Tech programmes are now being accepted." },
-    { "title": "Research scholars' colloquium", "date": "2026-11-20", "summary": "Doctoral scholars present work in progress to faculty and industry reviewers." },
-    { "title": "Campus placement season", "date": "2026-11-05", "summary": "Recruiters begin campus drives for the final-year batch." }
-  ]
+    {
+      "title": "Admissions 2027–28 open",
+      "date": "2026-12-01",
+      "summary": "Applications for B.E. and B.Tech programmes are now being accepted."
+    },
+    {
+      "title": "Research scholars' colloquium",
+      "date": "2026-11-20",
+      "summary": "Doctoral scholars present work in progress to faculty and industry reviewers."
+    },
+    {
+      "title": "Campus placement season",
+      "date": "2026-11-05",
+      "summary": "Recruiters begin campus drives for the final-year batch."
+    }
+  ],
+  "homePage": {
+    "seoTitle": "",
+    "seoDescription": "Sri Eshwar College of Engineering, Coimbatore: autonomous engineering college offering B.E., B.Tech, M.E. and M.Tech programmes.",
+    "sections": [
+      {
+        "_key": "hero",
+        "_type": "heroSection",
+        "display": "show",
+        "kicker": "Coimbatore · Since 2008",
+        "heading": "Engineers ready for industry from day one",
+        "intro": "SECE pairs the Anna University curriculum with industry-integrated learning, active research and a green campus at the foot of the Western Ghats.",
+        "primaryAction": {
+          "_type": "callToAction",
+          "label": "How to apply",
+          "linkType": "internal",
+          "page": "/admissions/"
+        },
+        "secondaryAction": {
+          "_type": "callToAction",
+          "label": "Explore departments",
+          "linkType": "internal",
+          "page": "/departments/"
+        }
+      },
+      {
+        "_key": "stats",
+        "_type": "statsSection",
+        "display": "show",
+        "items": [
+          {
+            "_key": "s0",
+            "_type": "statItem",
+            "value": "2008",
+            "label": "Year established"
+          },
+          {
+            "_key": "s1",
+            "_type": "statItem",
+            "value": "55%",
+            "label": "Faculty with PhDs"
+          },
+          {
+            "_key": "s2",
+            "_type": "statItem",
+            "value": "120+",
+            "label": "Research scholars"
+          },
+          {
+            "_key": "s3",
+            "_type": "statItem",
+            "value": "₹1 Cr+",
+            "label": "Research incentives"
+          }
+        ]
+      },
+      {
+        "_key": "depts",
+        "_type": "departmentsSection",
+        "display": "show",
+        "heading": "Departments",
+        "selection": "first",
+        "limit": 6,
+        "linkLabel": "All departments"
+      },
+      {
+        "_key": "news",
+        "_type": "announcementsSection",
+        "display": "show",
+        "heading": "Announcements",
+        "count": 3
+      },
+      {
+        "_key": "learn",
+        "_type": "textSection",
+        "display": "show",
+        "heading": "Learning by building",
+        "body": [
+          "Students learn by building: labs, internships and industry projects run alongside the curriculum from the first year.",
+          "Our faculty supervise doctoral research and work with partner universities around the world."
+        ],
+        "action": {
+          "_type": "callToAction",
+          "label": "About SECE",
+          "linkType": "internal",
+          "page": "/about/"
+        }
+      },
+      {
+        "_key": "cta",
+        "_type": "ctaSection",
+        "display": "show",
+        "heading": "Start your engineering journey",
+        "text": "Talk to the admissions office about programmes, eligibility and fees.",
+        "action": {
+          "_type": "callToAction",
+          "label": "Contact admissions",
+          "linkType": "internal",
+          "page": "/contact/"
+        }
+      }
+    ]
+  }
 }

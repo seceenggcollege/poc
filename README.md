@@ -63,6 +63,28 @@ dataset, add a read token as `SANITY_READ_TOKEN`.
 6. Add the Vercel site URL to Sanity's CORS origins only if you embed the Studio or
    fetch content from the browser (this POC fetches at build time, so it isn't needed).
 
+## Managing the homepage
+
+The homepage is one Sanity document, **Homepage**, at the top of the Studio. It holds a
+list of sections that editors add, drag to reorder, hide or remove:
+
+| Section | What editors control |
+|---|---|
+| Hero | Label, heading, intro, campus photo (with alt text), two buttons |
+| Key figures | Up to 6 figures, each a value and a label |
+| Departments | Heading, intro, first N in display order or hand-picked departments |
+| Announcements | Heading, how many of the newest announcements to show |
+| Text panel | Heading, rich text, one link |
+| Call to action | Heading, line of text, one button |
+
+Every section has **Show / Hide**, so a section can come off the site without losing its
+content. Buttons link to a site page from a list, or to an outside https address. The
+SEO tab holds the homepage's search title and description.
+
+To add a new kind of section: define it in `studio/schemaTypes/home/sections.ts`, add it
+to the `sections` list in `homePage.ts`, add its fields to `getHomePage()` in
+`web/lib/content.ts`, and add a component case in `web/components/HomeSections.tsx`.
+
 ## What's included
 
 - Content model: site settings (singleton), pages, departments, announcements,

@@ -22,7 +22,7 @@ export default async function Departments() {
             {departments.map((d) => (
               <article className="card" key={d.slug} id={d.slug}>
                 <h3>{d.name}</h3>
-                <p>{d.description}</p>
+                {d.description ? <p>{d.description}</p> : null}
                 <div className="tags">
                   {d.programme.map((p) => (
                     <span className="tag" key={p}>{p === "UG" ? "Undergraduate" : "Postgraduate"}</span>

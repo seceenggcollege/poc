@@ -93,7 +93,10 @@ export const department = defineType({
   title: "Department",
   type: "document",
   fields: [
+    // name, shortName, slug and sortOrder match the department type already
+    // deployed in the "SECE content studio" on project nh24j5w4.
     defineField({ name: "name", type: "string", validation: (r) => r.required() }),
+    defineField({ name: "shortName", type: "string", description: "e.g. CSE", validation: (r) => r.max(16) }),
     defineField({ name: "slug", type: "slug", options: { source: "name" }, validation: (r) => r.required() }),
     defineField({
       name: "programme",
@@ -103,9 +106,9 @@ export const department = defineType({
       options: { list: [{ title: "Undergraduate", value: "UG" }, { title: "Postgraduate", value: "PG" }] },
     }),
     defineField({ name: "description", type: "text", rows: 2, validation: (r) => r.max(200) }),
-    defineField({ name: "order", title: "Display order", type: "number" }),
+    defineField({ name: "sortOrder", title: "Display order", type: "number", description: "Lower numbers come first." }),
   ],
-  orderings: [{ title: "Display order", name: "orderAsc", by: [{ field: "order", direction: "asc" }] }],
+  orderings: [{ title: "Display order", name: "sortOrderAsc", by: [{ field: "sortOrder", direction: "asc" }] }],
 });
 
 export const announcement = defineType({
@@ -121,4 +124,16 @@ export const announcement = defineType({
   preview: { select: { title: "title", subtitle: "date" } },
 });
 
-export const schemaTypes = [siteSettings, page, department, announcement];
+import { homePage } from "./home/homePage";
+import { homeSectionTypes } from "./home/sections";
+import { callToAction } from "./home/shared";
+
+export const schemaTypes = [
+  homePage,
+  ...homeSectionTypes,
+  callToAction,
+  siteSettings,
+  page,
+  department,
+  announcement,
+];
